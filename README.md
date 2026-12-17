@@ -10,15 +10,16 @@ Author: Ashish Kumar, B.Tech CSE (AI & ML), Central University of Karnataka
 
 ## Results (official BRISC test set, mean of 3 seeds)
 
-| Model | Dice | Accuracy |
-|---|---|---|
-| U-Net (ResNet34) | 0.854 | n/a |
-| DeepLabV3+ (ResNet34) | 0.852 | n/a |
-| Swin U-Net | 0.861 | n/a |
-| EfficientNet-B0 | n/a | 99.07% |
-| Swin classifier only | n/a | 99.43% |
-| **Multitask (single model)** | **0.863** | **99.53%** |
-| **Multitask (3-model ensemble)** | **0.867** | **99.70%** |
+| System | Networks | Dice | Accuracy |
+|---|---|---|---|
+| U-Net + EfficientNet-B0 | 2 | 0.854 | 99.07% |
+| DeepLabV3+ + EfficientNet-B0 | 2 | 0.852 | 99.07% |
+| Swin U-Net + Swin classifier | 2 | 0.861 | 99.43% |
+| Swin U-Net ensemble + EfficientNet-B0 ensemble (3 seeds each) | 6 | 0.865 | 99.60% |
+| **Multitask (single model)** | **1** | **0.863** | **99.53%** |
+| **Multitask (3-model ensemble)** | **3** | **0.867** | **99.70%** |
+
+Each row is a complete system. Dice is measured on tumor images and accuracy on all 1,000 test images, both as means over 3 seeds. In the two-network rows the segmentation and classification networks are trained separately.
 
 - The multitask model matches the best same-backbone dedicated models (no significant difference after Holm correction) and uses one encoder instead of two.
 - On an unseen imaging plane, accuracy falls to about 85% (axial), 94% (coronal) and 92.5% (sagittal), and the multitask model beats separate models on all three.
