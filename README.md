@@ -6,8 +6,7 @@ One Swin-Tiny network that outlines the tumor (segmentation) and classifies it (
 
 Author: Ashish Kumar, B.Tech CSE (AI & ML), Central University of Karnataka
 
-![Interface demo 1](assets/demo1.png)
-![Interface demo 2](assets/demo2.png)
+![Interface demo](assets/demo.png)
 
 ## Results (official BRISC test set, mean of 3 seeds)
 
